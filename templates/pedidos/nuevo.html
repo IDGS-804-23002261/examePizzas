@@ -1,0 +1,170 @@
+{% extends "layout.html" %}
+
+{% block container %}
+
+<div class="page-container">
+
+    <h2 class="page-title">Examen Segundo Parcial</h2>
+
+    <form method="POST" action="{{ url_for('pedidos.nuevo') }}" novalidate>
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="card">
+
+            <div class="cliente-row">
+
+                <div>
+                    <label>Nombre</label>
+                    <input class="form-input" type="text" name="nombre"
+                        value="{{ session.get('cliente_temp', {}).get('nombre','') }}">
+
+                    {% for error in cliente_form.nombre.errors %}
+                    <div class="error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div>
+                    <label>Dirección</label>
+                    <input class="form-input" type="text" name="direccion"
+                        value="{{ session.get('cliente_temp', {}).get('direccion','') }}">
+
+                    {% for error in cliente_form.direccion.errors %}
+                    <div class="error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div>
+                    <label>Teléfono</label>
+                    <input class="form-input" type="text" name="telefono"
+                        value="{{ session.get('cliente_temp', {}).get('telefono','') }}">
+
+                    {% for error in cliente_form.telefono.errors %}
+                    <div class="error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+            </div>
+
+            <br>
+
+            <div class="pizza-row">
+
+                <div class="group">
+                    <strong>Tamaño Pizza</strong>
+
+                    <div><input type="radio" name="tamaño" value="chica"> Chica $40</div>
+                    <div><input type="radio" name="tamaño" value="mediana"> Mediana $80</div>
+                    <div><input type="radio" name="tamaño" value="grande"> Grande $120</div>
+
+                    {% for error in pizza_form.tamaño.errors %}
+                    <div class="error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="group">
+                    <strong>Ingredientes</strong>
+
+                    <div><input type="checkbox" name="ingredientes" value="jamon"> Jamón $10</div>
+                    <div><input type="checkbox" name="ingredientes" value="pina"> Piña $10</div>
+                    <div><input type="checkbox" name="ingredientes" value="champinones"> Champiñones $10</div>
+
+                    {% for error in pizza_form.ingredientes.errors %}
+                    <div class="error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div>
+                    <label>Num. de Pizzas</label>
+
+                    <input class="form-input" type="number" name="cantidad" min="1">
+
+                    {% for error in pizza_form.cantidad.errors %}
+                    <div class="error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div>
+                    <br>
+                    <button class="btn btn-add" type="submit" name="agregar">
+                        Agregar
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="bottom-layout">
+
+            <div class="card">
+
+                <table class="table">
+
+                    <thead>
+                        <tr>
+                            <th>Tamaño</th>
+                            <th>Ingredientes</th>
+                            <th>Num. Pizzas</th>
+                            <th>SubTotal</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in carrito %}
+                        <tr>
+                            <td>{{ item.tamaño_text }}</td>
+                            <td>{{ item.ingredientes }}</td>
+                            <td>{{ item.cantidad }}</td>
+                            <td>${{ item.subtotal }}</td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+                <div class="actions">
+
+                    <button class="btn btn-delete" name="quitar">
+                        Quitar
+                    </button>
+
+                    <button class="btn btn-end" name="terminar">
+                        Terminar
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="sales">
+
+                <h3>Ventas del día</h3>
+
+                {% for venta in ventas_dia %}
+                <div class="sales-item">
+                    {{ venta.cliente.nombre }} total ${{ venta.total }}
+                </div>
+                {% endfor %}
+
+                <div class="sales-total">
+                    Ventas totales del día: ${{ total_ventas_dia }}
+                </div>
+
+                <br>
+
+                <a href="{{ url_for('consultas.por_dia') }}" class="btn">
+                    Ventas totales por día
+                </a>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

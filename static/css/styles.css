@@ -1,0 +1,122 @@
+/* fondo general */
+.page-container{
+    background:#8ea3bb;
+    padding:20px;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* TITULO */
+.page-title{
+    margin-bottom:15px;
+}
+
+/* cards */
+.card{
+    background:#d3d3d3;
+    border:1px solid #555;
+    padding:15px;
+    margin-bottom:15px;
+}
+
+/* fila superior cliente */
+.cliente-row{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:20px;
+}
+
+/* segunda fila */
+.pizza-row{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr 150px;
+    gap:20px;
+    align-items:center;
+}
+
+/* inputs */
+.form-input{
+    width:100%;
+    padding:5px;
+}
+
+/* grupos */
+.group{
+    border:1px solid #777;
+    padding:10px;
+    background:white;
+}
+
+/* tabla y ventas */
+.bottom-layout{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:20px;
+}
+
+/* tabla */
+.table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.table th,
+.table td{
+    border:1px solid #777;
+    padding:6px;
+    text-align:center;
+}
+
+.table th{
+    background:#eee;
+}
+
+/* botones */
+.btn{
+    padding:6px 20px;
+    border:none;
+    cursor:pointer;
+    background:blue;
+
+}
+
+.btn-add{
+    background:blue;
+}
+
+.btn-delete{
+    background:red;
+}
+
+.btn-end{
+    background:green;
+}
+
+/* botones abajo */
+.actions{
+    margin-top:10px;
+    display:flex;
+    justify-content:space-between;
+}
+
+/* ventas */
+.sales{
+    border:1px solid #777;
+    background:#e6e6e6;
+    padding:15px;
+}
+
+.sales-item{
+    font-size:18px;
+    margin:10px 0;
+}
+
+.sales-total{
+    margin-top:10px;
+    font-weight:bold;
+}
+
+/* errores */
+.error{
+    color:red;
+    font-size:13px;
+}

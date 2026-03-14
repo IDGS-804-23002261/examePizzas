@@ -1,0 +1,19 @@
+{% macro campo(nombre, etiqueta, tipo='text', valor='') %}
+<div class="mb-3">
+    <label class="form-label">{{ etiqueta }}</label>
+    <input type="{{ tipo }}" class="form-control" name="{{ nombre }}" value="{{ valor }}">
+</div>
+{% endmacro %}
+
+{% macro camposNuevos(field) %}
+<div class="mb-3">
+    {{ field.label }}
+    {{ field(class="form-control") }}
+
+    {% if field.errors %}
+    {% for error in field.errors %}
+    <div style="color: red; font-size: 0.9rem;">{{ error }}</div>
+    {% endfor %}
+    {% endif %}
+</div>
+{% endmacro %}

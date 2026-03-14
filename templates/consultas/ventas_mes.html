@@ -1,0 +1,119 @@
+{% extends "layout.html" %}
+
+{% block container %}
+
+<div class="container mt-4">
+
+    <h2 class="text-center mb-4">Consultar Ventas por Mes</h2>
+
+    <div class="card shadow mb-4">
+
+        <div class="card-header bg-primary text-white">
+            Seleccionar Mes
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST" novalidate>
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="mb-3">
+
+
+                    <select name="mes" class="form-control" required>
+
+                        <option value="">Elige un mes</option>
+                        <option value="Enero">Enero</option>
+                        <option value="Febrero">Febrero</option>
+                        <option value="Marzo">Marzo</option>
+                        <option value="Abril">Abril</option>
+                        <option value="Mayo">Mayo</option>
+                        <option value="Junio">Junio</option>
+                        <option value="Julio">Julio</option>
+                        <option value="Agosto">Agosto</option>
+                        <option value="Septiembre">Septiembre</option>
+                        <option value="Octubre">Octubre</option>
+                        <option value="Noviembre">Noviembre</option>
+                        <option value="Diciembre">Diciembre</option>
+
+                    </select>
+
+                </div>
+                <br>
+                <div class="mt-3">
+
+                    <button class="btn btn-success">
+                        Consultar
+                    </button>
+
+                    <a href="{{ url_for('pedidos.nuevo') }}" class="btn btn-danger">
+    Regresar
+</a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    {% if ventas %}
+
+    <div class="card shadow">
+
+        <div class="card-header bg-dark text-white">
+            Resultados para {{ mes_buscado }}
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered table-striped">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Total</th>
+                        <th>Fecha</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for venta in ventas %}
+
+                    <tr>
+                        <td>{{ venta.cliente.nombre }}</td>
+                        <td>${{ venta.total }}</td>
+                        <td>{{ venta.fecha.strftime('%d/%m/%Y') }}</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+                <tfoot>
+
+                    <tr class="table-secondary">
+                        <td colspan="2" class="text-end"><b>TOTAL ACUMULADO</b></td>
+                        <td><b>${{ total_mes }}</b></td>
+                    </tr>
+
+                </tfoot>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
